@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Готово - Vika Studio Assistant</title></head>
+<body style="font-family:Georgia,serif;max-width:40em;margin:2em auto;padding:0 1em;line-height:1.5">
+<h1>Почти готово</h1>
+<p id="msg">Нажми кнопку, чтобы скопировать ссылку, и пришли её в чат.</p>
+<p><button id="b" style="font-size:1.3em;padding:.6em 1.2em">Скопировать</button> <span id="ok"></span></p>
+<textarea id="t" readonly rows="6" style="width:100%;font-size:.9em"></textarea>
+<script>
+var u=location.href,t=document.getElementById('t');t.value=u;
+if(location.search.indexOf('code=')<0){document.getElementById('msg').textContent='В ссылке нет кода. Начни вход заново.';}
+document.getElementById('b').onclick=function(){
+  function done(){document.getElementById('ok').textContent='Скопировано ✓';}
+  if(navigator.clipboard){navigator.clipboard.writeText(u).then(done,function(){t.select();document.execCommand('copy');done();});}
+  else{t.focus();t.select();t.setSelectionRange(0,99999);document.execCommand('copy');done();}
+};
+</script>
+</body></html>
